@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>JARVIS - AI Knowledge Assistant</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css?v=20261004"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         LOGIN SCREEN
+    ====================================================== -->
+
+    <section
+        id="loginScreen"
+        class="auth-screen"
+    >
+
+        <div class="auth-box">
+
+            <div class="auth-logo">
+                J
+            </div>
+
+            <h1 class="auth-title">
+                Welcome to JARVIS
+            </h1>
+
+            <p class="auth-subtitle">
+                Your intelligent AI knowledge assistant
+            </p>
+
+
+            <div class="auth-fields">
+
+                <input
+                    id="loginEmail"
+                    type="email"
+                    placeholder="Email address"
+                    autocomplete="email"
+                >
+
+                <input
+                    id="loginPassword"
+                    type="password"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                >
+
+            </div>
+
+
+            <button
+                id="loginButton"
+                class="auth-button"
+                type="button"
+            >
+                Sign In
+            </button>
+
+
+            <div
+                id="loginError"
+                class="auth-error"
+            ></div>
+
+
+            <div class="auth-switch">
+
+                Don't have an account?
+
+                <button
+                    id="showRegister"
+                    type="button"
+                >
+                    Create one
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         REGISTER SCREEN
+    ====================================================== -->
+
+    <section
+        id="registerScreen"
+        class="auth-screen hidden"
+    >
+
+        <div class="auth-box">
+
+            <div class="auth-logo">
+                J
+            </div>
+
+            <h1 class="auth-title">
+                Create your account
+            </h1>
+
+            <p class="auth-subtitle">
+                Start using JARVIS
+            </p>
+
+
+            <div class="auth-fields">
+
+                <input
+                    id="registerName"
+                    type="text"
+                    placeholder="Full name"
+                    autocomplete="name"
+                >
+
+                <input
+                    id="registerEmail"
+                    type="email"
+                    placeholder="Email address"
+                    autocomplete="email"
+                >
+
+                <input
+                    id="registerPassword"
+                    type="password"
+                    placeholder="Password (minimum 8 characters)"
+                    autocomplete="new-password"
+                >
+
+            </div>
+
+
+            <button
+                id="registerButton"
+                class="auth-button"
+                type="button"
+            >
+                Create Account
+            </button>
+
+
+            <div
+                id="registerError"
+                class="auth-error"
+            ></div>
+
+
+            <div class="auth-switch">
+
+                Already have an account?
+
+                <button
+                    id="showLogin"
+                    type="button"
+                >
+                    Sign in
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         MAIN APPLICATION
+    ====================================================== -->
+
+    <section
+        id="appScreen"
+        class="hidden"
+    >
+
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+
+
+            <!-- SIDEBAR HEADER -->
+
+            <div class="sidebar-header">
+
+                <div class="brand">
+
+                    <div class="brand-icon">
+                        J
+                    </div>
+
+                    <div class="brand-name">
+                        JARVIS
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="newChatButton"
+                    class="new-chat-button"
+                    type="button"
+                    title="New chat"
+                >
+                    +
+                </button>
+
+            </div>
+
+
+
+            <!-- CONVERSATIONS -->
+
+            <div class="sidebar-section-title">
+                CHATS
+            </div>
+
+            <div
+                id="conversationList"
+                class="conversation-list"
+            ></div>
+
+
+
+            <!-- =================================================
+                 UPLOADED FILES
+            ================================================== -->
+
+            <div class="files-section">
+
+                <div class="files-section-header">
+
+                    <div class="sidebar-section-title">
+                        FILES
+                    </div>
+
+                    <button
+                        id="sidebarUploadButton"
+                        class="sidebar-upload-button"
+                        type="button"
+                        title="Upload document"
+                    >
+                        +
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="uploadedFilesList"
+                    class="uploaded-files-list"
+                >
+
+                    <div
+                        id="noFilesMessage"
+                        class="no-files-message"
+                    >
+                        No documents uploaded
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </aside>
+
+
+
+        <!-- ================= MAIN CONTENT ================= -->
+
+        <main class="main-content">
+
+
+            <!-- TOP BAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-title">
+                    JARVIS
+                </div>
+
+
+                <button
+                    id="profileButton"
+                    class="profile-button"
+                    type="button"
+                >
+
+                    <div
+                        id="profileAvatar"
+                        class="profile-avatar"
+                    >
+                        J
+                    </div>
+
+
+                    <span
+                        id="profileName"
+                        class="profile-name"
+                    >
+                        User
+                    </span>
+
+                </button>
+
+            </header>
+
+
+
+            <!-- ================= CHAT AREA ================= -->
+
+            <div
+                id="chatArea"
+                class="chat-area"
+            >
+
+                <div
+                    id="chatContent"
+                    class="chat-content"
+                >
+
+                    <div class="welcome-message">
+
+                        <div class="welcome-icon">
+                            J
+                        </div>
+
+
+                        <h1>
+                            How can I help you?
+                        </h1>
+
+
+                        <p>
+                            Ask JARVIS questions, analyze
+                            your documents, perform
+                            calculations, or have a
+                            general conversation.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= INPUT AREA ================= -->
+
+            <div class="input-area">
+
+
+                <!-- SELECTED FILE INDICATOR -->
+
+                <div
+                    id="selectedFileBar"
+                    class="selected-file-bar hidden"
+                >
+
+                    <div class="selected-file-info">
+
+                        <span class="selected-file-icon">
+                            📄
+                        </span>
+
+                        <span
+                            id="selectedFileName"
+                            class="selected-file-name"
+                        >
+                            No file selected
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        id="clearSelectedFile"
+                        class="clear-file-button"
+                        type="button"
+                        title="Remove selected file"
+                    >
+                        ×
+                    </button>
+
+                </div>
+
+
+
+                <!-- INPUT CONTAINER -->
+
+                <div class="input-container">
+
+
+                    <!-- UPLOAD BUTTON -->
+
+                    <button
+                        id="uploadButton"
+                        class="input-button"
+                        type="button"
+                        title="Upload document"
+                    >
+                        +
+                    </button>
+
+
+                    <!-- MESSAGE INPUT -->
+
+                    <textarea
+                        id="messageInput"
+                        class="message-input"
+                        rows="1"
+                        placeholder="Message JARVIS..."
+                    ></textarea>
+
+
+                    <!-- SEND BUTTON -->
+
+                    <button
+                        id="sendButton"
+                        class="input-button send-button"
+                        type="button"
+                        title="Send message"
+                    >
+                        ↑
+                    </button>
+
+                </div>
+
+
+                <div class="input-hint">
+
+                    JARVIS can make mistakes.
+                    Check important information.
+
+                </div>
+
+            </div>
+
+
+        </main>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         PROFILE MODAL
+    ====================================================== -->
+
+    <div
+        id="profileModal"
+        class="modal hidden"
+    >
+
+        <div class="modal-box">
+
+
+            <div class="modal-header">
+
+                <div class="modal-title">
+                    Profile
+                </div>
+
+
+                <button
+                    id="profileClose"
+                    class="modal-close"
+                    type="button"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div
+                id="modalProfileAvatar"
+                class="profile-large"
+            >
+                J
+            </div>
+
+
+            <div class="profile-details">
+
+                <h3 id="modalProfileName">
+                    User
+                </h3>
+
+
+                <p id="modalProfileEmail">
+                    user@example.com
+                </p>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+
+                <button
+                    id="settingsButton"
+                    class="modal-action"
+                    type="button"
+                >
+                    Settings
+                </button>
+
+
+                <button
+                    id="logoutButton"
+                    class="modal-action danger"
+                    type="button"
+                >
+                    Sign Out
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         SETTINGS MODAL
+    ====================================================== -->
+
+    <div
+        id="settingsModal"
+        class="modal hidden"
+    >
+
+        <div class="modal-box">
+
+
+            <div class="modal-header">
+
+                <div class="modal-title">
+                    Settings
+                </div>
+
+
+                <button
+                    id="settingsClose"
+                    class="modal-close"
+                    type="button"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <p
+                style="
+                    color:#718096;
+                    font-size:14px;
+                    line-height:1.6;
+                "
+            >
+
+                JARVIS settings will be available
+                here in future versions.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         UPLOAD MODAL
+    ====================================================== -->
+
+    <div
+        id="uploadModal"
+        class="modal hidden"
+    >
+
+        <div class="modal-box">
+
+
+            <div class="modal-header">
+
+                <div class="modal-title">
+                    Upload Document
+                </div>
+
+
+                <button
+                    id="uploadClose"
+                    class="modal-close"
+                    type="button"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+
+            <div class="upload-area">
+
+                <div>
+                    Upload a PDF or TXT document
+                </div>
+
+
+                <input
+                    id="fileInput"
+                    type="file"
+                    accept=".pdf,.txt"
+                >
+
+            </div>
+
+
+
+            <button
+                id="uploadSubmit"
+                class="upload-submit"
+                type="button"
+            >
+                Upload Document
+            </button>
+
+
+
+            <div
+                id="uploadStatus"
+                class="upload-status"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script
+        src="/static/app.js?v=20261004"
+        defer
+    ></script>
+
+
+</body>
+
+</html>

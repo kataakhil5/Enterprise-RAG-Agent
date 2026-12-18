@@ -1,0 +1,76 @@
+{
+    "project": "Enterprise AI Knowledge Agent",
+    "evaluation_time": "2026-10-02T23:30:39.896045",
+    "total_tests": 6,
+    "tests_passed": 6,
+    "tests_failed": 0,
+    "route_passed": 6,
+    "route_failed": 0,
+    "answer_passed": 6,
+    "answer_failed": 0,
+    "route_accuracy": 100.0,
+    "answer_accuracy": 100.0,
+    "overall_accuracy": 100.0,
+    "results": [
+        {
+            "question": "How many days of annual leave do employees get?",
+            "expected_route": "RAG",
+            "actual_route": "RAG",
+            "expected_answer_contains": "18",
+            "answer": "Employees are entitled to 18 days of annual leave per year.",
+            "route_pass": true,
+            "answer_pass": true,
+            "overall_pass": true
+        },
+        {
+            "question": "What is 25 multiplied by 4?",
+            "expected_route": "CALCULATOR",
+            "actual_route": "CALCULATOR",
+            "expected_answer_contains": "100",
+            "answer": "25 multiplied by 4 equals 100.  \nCalculation: 25 × 4 = 100.",
+            "route_pass": true,
+            "answer_pass": true,
+            "overall_pass": true
+        },
+        {
+            "question": "Employees get 18 annual leave days and I used 5 days. How many days do I have left?",
+            "expected_route": "RAG_CALCULATOR",
+            "actual_route": "RAG_CALCULATOR",
+            "expected_answer_contains": "13",
+            "answer": "18 - 5 = 13 days remaining.",
+            "route_pass": true,
+            "answer_pass": true,
+            "overall_pass": true
+        },
+        {
+            "question": "When should employees submit leave requests?",
+            "expected_route": "RAG",
+            "actual_route": "RAG",
+            "expected_answer_contains": "3 days",
+            "answer": "Employees should submit leave requests at least 3 days before the requested leave date.",
+            "route_pass": true,
+            "answer_pass": true,
+            "overall_pass": true
+        },
+        {
+            "question": "What are the standard working hours?",
+            "expected_route": "RAG",
+            "actual_route": "RAG",
+            "expected_answer_contains": "9:00 AM",
+            "answer": "The standard working hours are 9:00 AM to 6:00 PM, Monday through Friday.",
+            "route_pass": true,
+            "answer_pass": true,
+            "overall_pass": true
+        },
+        {
+            "question": "What is 150 divided by 5?",
+            "expected_route": "CALCULATOR",
+            "actual_route": "CALCULATOR",
+            "expected_answer_contains": "30",
+            "answer": "150 ÷ 5 = 30.0",
+            "route_pass": true,
+            "answer_pass": true,
+            "overall_pass": true
+        }
+    ]
+}

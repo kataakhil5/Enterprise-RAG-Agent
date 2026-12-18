@@ -1,0 +1,757 @@
+import streamlit as st
+import requests
+import uuid
+from datetime import datetime
+
+
+# =========================================================
+# PAGE CONFIG
+# =========================================================
+
+st.set_page_config(
+    page_title="Enterprise AI",
+    page_icon="🤖",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+
+# =========================================================
+# CONFIG
+# =========================================================
+
+API_URL = "http://127.0.0.1:8000"
+
+
+# =========================================================
+# SESSION STATE
+# =========================================================
+
+if "session_id" not in st.session_state:
+    st.session_state.session_id = str(uuid.uuid4())
+
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+if "chat_title" not in st.session_state:
+    st.session_state.chat_title = "New Chat"
+
+if "uploaded_files" not in st.session_state:
+    st.session_state.uploaded_files = []
+
+
+# =========================================================
+# CUSTOM CSS
+# =========================================================
+
+st.markdown(
+    """
+    <style>
+
+    /* =====================================================
+       GLOBAL
+       ===================================================== */
+
+    .stApp {
+        background: #ffffff;
+        color: #202123;
+    }
+
+    .main .block-container {
+        max-width: 1100px;
+        padding-top: 2rem;
+        padding-bottom: 7rem;
+    }
+
+    /* Hide Streamlit branding */
+
+    #MainMenu {
+        visibility: hidden;
+    }
+
+    footer {
+        visibility: hidden;
+    }
+
+    header {
+        background: transparent !important;
+    }
+
+
+    /* =====================================================
+       SIDEBAR
+       ===================================================== */
+
+    section[data-testid="stSidebar"] {
+        background: #f7f7f8;
+        border-right: 1px solid #e5e5e5;
+    }
+
+    section[data-testid="stSidebar"] > div {
+        padding: 1rem;
+    }
+
+
+    /* Logo */
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 5px 20px 5px;
+    }
+
+    .brand-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: #111827;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+    }
+
+    .brand-name {
+        font-size: 17px;
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .brand-subtitle {
+        font-size: 11px;
+        color: #777;
+    }
+
+
+    /* New chat */
+
+    .new-chat {
+        border: 1px solid #d9d9d9;
+        border-radius: 9px;
+        padding: 10px 12px;
+        background: white;
+        margin-bottom: 18px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+
+    /* Sidebar headings */
+
+    .sidebar-heading {
+        color: #777;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+        margin-top: 15px;
+        margin-bottom: 8px;
+    }
+
+
+    /* =====================================================
+       WELCOME SCREEN
+       ===================================================== */
+
+    .welcome {
+        text-align: center;
+        padding-top: 13vh;
+        padding-bottom: 35px;
+    }
+
+    .welcome-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        background: #111827;
+        color: white;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        margin-bottom: 18px;
+    }
+
+    .welcome h1 {
+        font-size: 32px;
+        font-weight: 700;
+        color: #171717;
+        margin-bottom: 8px;
+    }
+
+    .welcome p {
+        color: #737373;
+        font-size: 15px;
+    }
+
+
+    /* =====================================================
+       CHAT
+       ===================================================== */
+
+    .user-message {
+        display: flex;
+        justify-content: flex-end;
+        margin: 18px 0;
+    }
+
+    .user-bubble {
+        background: #f1f1f1;
+        color: #202123;
+        padding: 11px 15px;
+        border-radius: 18px 18px 4px 18px;
+        max-width: 72%;
+        font-size: 15px;
+        line-height: 1.55;
+    }
+
+    .assistant-message {
+        display: flex;
+        gap: 12px;
+        margin: 25px 0;
+    }
+
+    .assistant-icon {
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: #111827;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+    }
+
+    .assistant-content {
+        max-width: 82%;
+        font-size: 15px;
+        line-height: 1.65;
+        color: #292929;
+    }
+
+
+    /* =====================================================
+       TOOL BADGE
+       ===================================================== */
+
+    .tool-badge {
+        display: inline-block;
+        margin-top: 9px;
+        padding: 4px 9px;
+        border-radius: 12px;
+        background: #f4f4f5;
+        color: #666;
+        font-size: 11px;
+    }
+
+
+    /* =====================================================
+       SOURCE CARD
+       ===================================================== */
+
+    .source-card {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border: 1px solid #e7e7e7;
+        border-radius: 9px;
+        background: #fafafa;
+        font-size: 12px;
+        color: #666;
+    }
+
+
+    /* =====================================================
+       SIDEBAR CHAT BUTTONS
+       ===================================================== */
+
+    section[data-testid="stSidebar"] .stButton > button {
+        width: 100%;
+        text-align: left;
+        border: none;
+        background: transparent;
+        color: #444;
+        padding: 9px 10px;
+        border-radius: 8px;
+        font-size: 13px;
+    }
+
+    section[data-testid="stSidebar"] .stButton > button:hover {
+        background: #eaeaea;
+    }
+
+
+    /* =====================================================
+       INPUT
+       ===================================================== */
+
+    div[data-testid="stChatInput"] {
+        border-top: none !important;
+    }
+
+    div[data-testid="stChatInput"] textarea {
+        border-radius: 16px !important;
+        border: 1px solid #d7d7d7 !important;
+        background: white !important;
+        color: #202123 !important;
+        box-shadow: 0 2px 10px rgba(0,0,0,.05);
+    }
+
+
+    /* =====================================================
+       UPLOAD
+       ===================================================== */
+
+    .upload-info {
+        padding: 12px;
+        border: 1px solid #e5e5e5;
+        border-radius: 10px;
+        background: white;
+        font-size: 12px;
+        color: #666;
+        margin-top: 10px;
+    }
+
+
+    /* =====================================================
+       FOOTER
+       ===================================================== */
+
+    .footer {
+        text-align: center;
+        color: #999;
+        font-size: 11px;
+        padding-top: 20px;
+    }
+
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+
+# =========================================================
+# SIDEBAR
+# =========================================================
+
+with st.sidebar:
+
+    st.markdown(
+        """
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <div>
+                <div class="brand-name">Enterprise AI</div>
+                <div class="brand-subtitle">Knowledge Assistant</div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+
+    if st.button(
+        "＋  New Chat",
+        use_container_width=True
+    ):
+
+        st.session_state.session_id = str(
+            uuid.uuid4()
+        )
+
+        st.session_state.messages = []
+
+        st.session_state.chat_title = "New Chat"
+
+        st.rerun()
+
+
+    st.markdown(
+        '<div class="sidebar-heading">Conversation</div>',
+        unsafe_allow_html=True
+    )
+
+
+    if st.session_state.messages:
+
+        first_user_message = next(
+            (
+                message["content"]
+                for message in st.session_state.messages
+                if message["role"] == "user"
+            ),
+            "New Chat"
+        )
+
+        title = first_user_message[:32]
+
+        if len(first_user_message) > 32:
+            title += "..."
+
+        st.button(
+            f"💬  {title}",
+            use_container_width=True
+        )
+
+    else:
+
+        st.caption("No conversations yet.")
+
+
+    st.markdown(
+        '<div class="sidebar-heading">Knowledge Base</div>',
+        unsafe_allow_html=True
+    )
+
+
+    uploaded_file = st.file_uploader(
+        "Upload document",
+        type=["pdf", "txt"],
+        label_visibility="collapsed"
+    )
+
+
+    if uploaded_file:
+
+        if st.button(
+            "Upload & Index",
+            use_container_width=True
+        ):
+
+            try:
+
+                with st.spinner(
+                    "Processing document..."
+                ):
+
+                    response = requests.post(
+                        f"{API_URL}/upload",
+                        files={
+                            "file": (
+                                uploaded_file.name,
+                                uploaded_file.getvalue()
+                            )
+                        },
+                        timeout=120
+                    )
+
+
+                if response.status_code == 200:
+
+                    data = response.json()
+
+                    if uploaded_file.name not in st.session_state.uploaded_files:
+
+                        st.session_state.uploaded_files.append(
+                            uploaded_file.name
+                        )
+
+                    st.success(
+                        f"Indexed {data.get('chunks_added', 0)} chunks."
+                    )
+
+                else:
+
+                    st.error(
+                        response.text
+                    )
+
+            except Exception as e:
+
+                st.error(
+                    f"Upload failed: {e}"
+                )
+
+
+    if st.session_state.uploaded_files:
+
+        for filename in st.session_state.uploaded_files:
+
+            st.markdown(
+                f"""
+                <div class="upload-info">
+                    📄 {filename}
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+
+
+    st.markdown(
+        '<div class="sidebar-heading">Account</div>',
+        unsafe_allow_html=True
+    )
+
+
+    if st.button(
+        "⚙  Settings",
+        use_container_width=True
+    ):
+
+        st.info(
+            "Settings will be added in the next stage."
+        )
+
+
+    if st.button(
+        "🗑  Clear Conversation",
+        use_container_width=True
+    ):
+
+        try:
+
+            requests.post(
+                f"{API_URL}/memory/clear",
+                json={
+                    "session_id":
+                        st.session_state.session_id
+                },
+                timeout=20
+            )
+
+        except Exception:
+            pass
+
+
+        st.session_state.messages = []
+
+        st.rerun()
+
+
+    st.markdown(
+        """
+        <div class="footer">
+            Enterprise AI • AI Knowledge Assistant<br>
+            Powered by LangGraph + RAG
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+
+# =========================================================
+# MAIN CHAT
+# =========================================================
+
+if not st.session_state.messages:
+
+    st.markdown(
+        """
+        <div class="welcome">
+
+            <div class="welcome-icon">
+                ✦
+            </div>
+
+            <h1>
+                How can I help you today?
+            </h1>
+
+            <p>
+                Ask questions, analyze your documents,
+                solve problems, or explore ideas.
+            </p>
+
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+
+else:
+
+    for message in st.session_state.messages:
+
+        if message["role"] == "user":
+
+            st.markdown(
+                f"""
+                <div class="user-message">
+                    <div class="user-bubble">
+                        {message["content"]}
+                    </div>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+
+        else:
+
+            answer = message["content"]
+
+            tool = message.get(
+                "tool_used",
+                ""
+            )
+
+            sources = message.get(
+                "sources",
+                []
+            )
+
+
+            st.markdown(
+                f"""
+                <div class="assistant-message">
+
+                    <div class="assistant-icon">
+                        ✦
+                    </div>
+
+                    <div class="assistant-content">
+
+                        {answer}
+
+                        {
+                            f'<div class="tool-badge">● {tool.replace("_", " ")}</div>'
+                            if tool
+                            else ""
+                        }
+
+                    </div>
+
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+
+
+            if sources:
+
+                with st.expander(
+                    "📚 Sources"
+                ):
+
+                    for source in sources:
+
+                        st.markdown(
+                            f"""
+                            <div class="source-card">
+                                📄 {source}
+                            </div>
+                            """,
+                            unsafe_allow_html=True
+                        )
+
+
+# =========================================================
+# CHAT INPUT
+# =========================================================
+
+question = st.chat_input(
+    "Message Enterprise AI..."
+)
+
+
+if question:
+
+    question = question.strip()
+
+
+    if question:
+
+        # Add user message
+
+        st.session_state.messages.append(
+            {
+                "role": "user",
+                "content": question
+            }
+        )
+
+
+        # Show temporary thinking
+
+        with st.spinner(
+            "Thinking..."
+        ):
+
+            try:
+
+                response = requests.post(
+                    f"{API_URL}/chat",
+
+                    json={
+                        "question": question,
+                        "session_id":
+                            st.session_state.session_id
+                    },
+
+                    timeout=120
+                )
+
+
+                if response.status_code == 200:
+
+                    data = response.json()
+
+                    answer = data.get(
+                        "answer",
+                        "No answer returned."
+                    )
+
+                    tool_used = data.get(
+                        "tool_used",
+                        ""
+                    )
+
+                    sources = data.get(
+                        "sources",
+                        []
+                    )
+
+
+                    st.session_state.messages.append(
+                        {
+                            "role": "assistant",
+                            "content": answer,
+                            "tool_used": tool_used,
+                            "sources": sources
+                        }
+                    )
+
+
+                else:
+
+                    st.session_state.messages.append(
+                        {
+                            "role": "assistant",
+                            "content":
+                                f"API error: {response.text}",
+                            "tool_used": "",
+                            "sources": []
+                        }
+                    )
+
+
+            except requests.exceptions.ConnectionError:
+
+                st.session_state.messages.append(
+                    {
+                        "role": "assistant",
+                        "content":
+                            "I couldn't connect to the AI server. "
+                            "Please make sure FastAPI is running.",
+                        "tool_used": "",
+                        "sources": []
+                    }
+                )
+
+
+            except Exception as e:
+
+                st.session_state.messages.append(
+                    {
+                        "role": "assistant",
+                        "content":
+                            f"Something went wrong: {e}",
+                        "tool_used": "",
+                        "sources": []
+                    }
+                )
+
+
+        st.rerun()

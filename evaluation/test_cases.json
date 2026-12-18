@@ -1,0 +1,32 @@
+[
+    {
+        "question": "How many days of annual leave do employees get?",
+        "expected_route": "RAG",
+        "expected_answer_contains": "18"
+    },
+    {
+        "question": "What is 25 multiplied by 4?",
+        "expected_route": "CALCULATOR",
+        "expected_answer_contains": "100"
+    },
+    {
+        "question": "Employees get 18 annual leave days and I used 5 days. How many days do I have left?",
+        "expected_route": "RAG_CALCULATOR",
+        "expected_answer_contains": "13"
+    },
+    {
+        "question": "When should employees submit leave requests?",
+        "expected_route": "RAG",
+        "expected_answer_contains": "3 days"
+    },
+    {
+        "question": "What are the standard working hours?",
+        "expected_route": "RAG",
+        "expected_answer_contains": "9:00 AM"
+    },
+    {
+        "question": "What is 150 divided by 5?",
+        "expected_route": "CALCULATOR",
+        "expected_answer_contains": "30"
+    }
+]
