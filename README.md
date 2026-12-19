@@ -1,162 +1,280 @@
+# Enterprise RAG Agent 🚀
 
-# Enterprise RAG Agent
+**An intelligent enterprise knowledge assistant powered by Retrieval-Augmented Generation (RAG), Large Language Models, LangGraph, and ChromaDB.**
 
-An AI-powered enterprise knowledge assistant that uses Retrieval-Augmented Generation (RAG), Large Language Models (LLMs), and intelligent agent workflows to answer questions from enterprise documents.
+Enterprise RAG Agent is an AI-powered knowledge assistant designed to help users retrieve information from enterprise documents through natural language queries. It combines semantic search, document processing, intelligent agent orchestration, and LLM-powered response generation to provide context-aware answers.
 
-## Overview
+---
 
-Enterprise RAG Agent is designed to help organizations retrieve and understand information from internal documents using natural language queries.
+## 🎯 Project Overview
 
-The system combines document ingestion, text chunking, embeddings, vector search, retrieval, and LLM-based response generation.
+Traditional document search systems rely on keyword matching and manual information retrieval. Enterprise RAG Agent uses Retrieval-Augmented Generation to retrieve relevant document context and generate meaningful answers using an LLM.
 
-## Key Features
+The system also supports intelligent tool routing, conversation memory, document ingestion, and evaluation workflows.
 
-- Retrieval-Augmented Generation (RAG)
-- Document ingestion and processing
-- Semantic search and vector retrieval
-- LLM-powered question answering
-- LangGraph-based agent workflows
-- Conversation memory
-- REST API backend
-- Interactive web interface
-- Automated evaluation and testing
+## ✨ Key Features
 
-## Architecture
+- **Retrieval-Augmented Generation:** Retrieves relevant information from enterprise documents.
+- **Document Ingestion:** Processes PDF and text-based documents.
+- **Semantic Search:** Finds relevant information using embeddings and vector search.
+- **AI Agent Orchestration:** Uses LangGraph to route queries between different tools.
+- **LLM Integration:** Uses Groq API for language model inference.
+- **Conversation Memory:** Maintains conversational context.
+- **Calculator Tool:** Supports numerical queries through tool-based execution.
+- **REST API:** Provides backend API functionality.
+- **Authentication:** Includes authentication and dependency modules.
+- **Evaluation Framework:** Includes test cases and evaluation reports.
+- **Interactive Interface:** Provides a user-facing application.
+
+---
+
+## 🏗️ System Architecture
+
+The following diagram illustrates the high-level architecture of the system.
 
 ```mermaid
 flowchart TD
-    A[Enterprise Documents] --> B[Document Ingestion]
-    B --> C[Text Chunking]
-    C --> D[Embedding Generation]
-    D --> E[(ChromaDB Vector Store)]
+    A["Enterprise Documents"] --> B["Document Ingestion"]
+    B --> C["Text Extraction and Chunking"]
+    C --> D["Embedding Generation"]
+    D --> E[("ChromaDB Vector Store")]
 
-    F[User Query] --> G[Application Interface]
-    G --> H[LangGraph Agent]
+    U["User Query"] --> F["Application Interface"]
+    F --> G["LangGraph Agent"]
 
-    H --> I{Tool Routing}
+    G --> H{"Tool Routing"}
 
-    I -->|RAG| J[Document Retrieval]
-    I -->|Calculator| K[Calculator]
-    I -->|RAG + Calculator| J
+    H -->|"RAG"| I["Document Retrieval"]
+    H -->|"Calculator"| J["Calculator Tool"]
+    H -->|"RAG + Calculator"| I
 
-    E --> J
-    J --> L[Groq LLM]
+    E --> I
+    I --> K["Context Construction"]
+    J --> L["LLM Processing"]
     K --> L
 
-    L --> M[Context-Aware Response]
-    M --> G
+    L --> M["Groq LLM"]
+    M --> N["Context-Aware Response"]
+    N --> F
 
+    G <--> O[("Conversation Memory")]
+```
 
-## Tech Stack
+## 🛠️ Technology Stack
 
 | Component | Technology |
 |---|---|
-| Language | Python |
-| LLM | Groq API |
+| Programming Language | Python |
+| LLM Provider | Groq |
 | Agent Framework | LangGraph |
-| RAG | Retrieval-Augmented Generation |
+| AI Architecture | Retrieval-Augmented Generation |
 | Vector Database | ChromaDB |
-| Backend | FastAPI |
+| Embeddings | Embedding models |
+| Backend API | FastAPI |
 | Frontend | HTML, CSS, JavaScript |
+| Application Interface | Streamlit |
 | Database | SQLite |
 | Evaluation | Custom evaluation framework |
 
-## Project Structure
+---
+
+## 📂 Project Structure
 
 ```text
 Enterprise-RAG-Agent/
-|
+│
+├── assets/
+│   └── images/
+│
 ├── data/
 │   └── raw/
+│
 ├── evaluation/
 │   ├── evaluate.py
 │   ├── evaluation_report.json
 │   └── test_cases.json
+│
 ├── frontend/
 │   ├── app.js
 │   ├── index.html
 │   └── style.css
+│
 ├── src/
 │   ├── agent/
+│   │   ├── agent.py
+│   │   └── agent_backup.py
+│   │
 │   ├── api/
+│   │   └── main.py
+│   │
 │   ├── auth/
+│   │   ├── auth.py
+│   │   ├── dependencies.py
+│   │   └── routes.py
+│   │
 │   ├── database/
+│   │   └── database.py
+│   │
 │   ├── ingestion/
+│   │   ├── chunker.py
+│   │   ├── embedder.py
+│   │   └── loader.py
+│   │
 │   ├── memory/
+│   │   └── memory_store.py
+│   │
 │   └── retrieval/
+│       ├── rag.py
+│       ├── retriever.py
+│       └── vector_store.py
+│
 ├── ui/
+│   └── style.css
+│
 ├── app.py
 ├── ingest.py
 ├── requirements.txt
+├── test_groq.py
+├── .gitignore
 └── README.md
 ```
 
-## Installation
+---
 
-### 1. Clone the repository
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/kataakhil5/Enterprise-RAG-Agent.git
+
 cd Enterprise-RAG-Agent
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate on Windows:
+### 3. Activate the Virtual Environment
+
+**Windows PowerShell:**
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### 3. Install dependencies
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+### 5. Configure Environment Variables
 
-Create a `.env` file in the project root:
+Create a `.env` file in the project root directory.
 
 ```env
 GROQ_API_KEY=your_groq_api_key
 ```
 
-Never commit your API keys or `.env` file.
+Replace the placeholder with your actual Groq API key.
 
-## Running the Project
+**Security:** Never upload your `.env` file, API keys, or other sensitive credentials to GitHub.
 
-Run the application using the appropriate entry point configured in the project.
+---
 
-Document ingestion:
+## ▶️ Running the Application
+
+### Document Ingestion
+
+Run the ingestion script:
 
 ```bash
 python ingest.py
 ```
 
-## Evaluation
+### Streamlit Application
 
-The project includes an evaluation framework with test cases and evaluation reports to assess answer quality and system performance.
+```bash
+streamlit run app.py
+```
 
-## Future Improvements
+### FastAPI Backend
 
-- Docker containerization
-- Cloud deployment
-- Advanced RAG evaluation
-- Improved observability
-- Production-grade authentication
-- Scalable document processing
+```bash
+uvicorn src.api.main:app --reload
+```
 
-## Author
+After starting the API, access the interactive API documentation at:
 
-**Akhil**
+```text
+http://127.0.0.1:8000/docs
+```
 
-GitHub: https://github.com/kataakhil5
+*Note: These commands assume the corresponding entry points and dependencies are configured as shown.*
 
 ---
 
-If you find this project interesting, feel free to explore the repository.
+## 🧠 Agent Workflow
+
+The LangGraph agent supports three query-routing paths:
+
+| Route | Purpose |
+|---|---|
+| RAG | Retrieves information from enterprise documents |
+| CALCULATOR | Handles numerical calculations |
+| RAG + CALCULATOR | Combines document retrieval and calculations |
+
+This allows the system to select an appropriate processing path depending on the user's query.
+
+---
+
+## 📊 Evaluation
+
+The project includes an evaluation module containing:
+
+- Evaluation scripts
+- Test cases
+- Evaluation reports
+
+The evaluation framework is intended to assess the quality and reliability of generated answers.
+
+---
+
+## 🔐 Security Considerations
+
+- API keys are stored in environment variables.
+- Sensitive configuration files are excluded through `.gitignore`.
+- Authentication-related modules are included in the backend.
+- Local database files and vector database storage are excluded from Git tracking.
+
+---
+
+## 🚀 Future Improvements
+
+- Docker containerization.
+- Cloud deployment.
+- Advanced RAG evaluation and benchmarking.
+- Improved retrieval and reranking.
+- Production-grade authentication and authorization.
+- Monitoring, logging, and observability.
+- Scalable document ingestion.
+- Automated CI/CD pipelines.
+
+---
+
+## 👨‍💻 Author
+
+**Akhil**
+
+GitHub: [@kataakhil5](https://github.com/kataakhil5)
+
+### Project Repository
+
+[Enterprise-RAG-Agent](https://github.com/kataakhil5/Enterprise-RAG-Agent)
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
