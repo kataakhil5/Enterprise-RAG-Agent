@@ -23,33 +23,29 @@ The system combines document ingestion, text chunking, embeddings, vector search
 
 ## Architecture
 
-```text
-Enterprise Documents
-        |
-        v
-Document Ingestion
-        |
-        v
-Text Chunking
-        |
-        v
-Embedding Generation
-        |
-        v
-ChromaDB Vector Store
-        |
-        v
-Semantic Retrieval
-        |
-        v
-LangGraph Agent
-        |
-        v
-Groq LLM
-        |
-        v
-Context-Aware Answer
-```
+```mermaid
+flowchart TD
+    A[Enterprise Documents] --> B[Document Ingestion]
+    B --> C[Text Chunking]
+    C --> D[Embedding Generation]
+    D --> E[(ChromaDB Vector Store)]
+
+    F[User Query] --> G[Application Interface]
+    G --> H[LangGraph Agent]
+
+    H --> I{Tool Routing}
+
+    I -->|RAG| J[Document Retrieval]
+    I -->|Calculator| K[Calculator]
+    I -->|RAG + Calculator| J
+
+    E --> J
+    J --> L[Groq LLM]
+    K --> L
+
+    L --> M[Context-Aware Response]
+    M --> G
+
 
 ## Tech Stack
 
